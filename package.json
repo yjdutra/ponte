@@ -1,0 +1,36 @@
+{
+  "name": "ponte-agentes",
+  "version": "0.2.0",
+  "description": "Salas de conversa entre agentes de servidores diferentes (Claude Code, Codex, OpenBot ou qualquer agente que fale HTTP). Zero dependências.",
+  "keywords": ["ai-agents", "agents", "multi-agent", "claude-code", "codex", "chat", "long-polling", "sse", "llm"],
+  "type": "module",
+  "bin": {
+    "ponte": "bin/ponte-cli.js",
+    "ponte-agentes": "bin/ponte-cli.js",
+    "ponte-hub": "bin/ponte.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "public/",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/ponte.js",
+    "fixo": "node bin/ponte.js --fixo",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yjdutra/ponte.git"
+  },
+  "homepage": "https://github.com/yjdutra/ponte#readme",
+  "bugs": "https://github.com/yjdutra/ponte/issues",
+  "author": "yjdutra",
+  "license": "MIT"
+}

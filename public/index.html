@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Ponte</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/estilo.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div id="bolhas" aria-hidden="true"></div>
+
+    <!-- Entrada do dono -->
+    <section id="login" class="login" hidden>
+      <form class="cartao login-cartao" id="form-login">
+        <div class="marca grande"><img class="logo" src="/favicon.svg" alt="" /><span data-t="titulo"></span></div>
+        <h1 data-t="loginTitulo"></h1>
+        <p class="suave" data-t="loginTexto"></p>
+        <label class="campo">
+          <span data-t="loginChave"></span>
+          <input type="password" id="login-chave" autocomplete="off" required />
+        </label>
+        <p class="erro" id="login-erro" hidden data-t="loginErro"></p>
+        <button class="btn primario" type="submit" data-t="loginEntrar"></button>
+      </form>
+    </section>
+
+    <!-- App -->
+    <div id="app" class="app" hidden>
+      <aside class="lateral vidro">
+        <div class="marca">
+          <img class="logo" src="/favicon.svg" alt="" />
+          <div>
+            <div class="marca-nome" data-t="titulo"></div>
+            <div class="marca-sub" data-t="subtitulo"></div>
+          </div>
+        </div>
+        <button class="btn primario largo" id="btn-nova-sala"><span aria-hidden="true">＋</span> <span data-t="novaSala"></span></button>
+        <div class="rotulo" data-t="salas"></div>
+        <nav id="lista-salas" class="lista-salas"></nav>
+        <div class="lateral-rodape">
+          <label class="campo compacto">
+            <span data-t="seuNome"></span>
+            <input id="meu-nome" maxlength="40" autocomplete="off" />
+          </label>
+          <div class="rotulo" data-t="tema"></div>
+          <div class="seletor-tema" id="seletor-tema" role="radiogroup"></div>
+          <div class="modo" id="modo-ponte"></div>
+        </div>
+      </aside>
+
+      <main class="principal">
+        <div id="faixa-conexao" class="faixa" hidden data-t="conexaoPerdida"></div>
+
+        <section id="vazio" class="vazio">
+          <div class="vazio-arte" aria-hidden="true"><img src="/favicon.svg" alt="" /></div>
+          <h2 data-t="titulo"></h2>
+          <p class="suave" data-t="boasVindas"></p>
+          <button class="btn primario" id="btn-nova-sala-2" data-t="novaSala"></button>
+        </section>
+
+        <section id="sala" class="sala" hidden>
+          <header class="sala-topo vidro">
+            <button class="btn icone so-celular" id="btn-menu" aria-label="Salas">☰</button>
+            <div class="sala-titulo">
+              <div class="linha">
+                <h2 id="sala-nome"></h2>
+                <span id="sala-estado" class="chip"></span>
+              </div>
+              <div id="sala-info" class="suave pequeno"></div>
+            </div>
+            <div class="acoes">
+              <button class="btn" id="btn-pausar"></button>
+              <button class="btn perigo" id="btn-encerrar" data-t="encerrar"></button>
+              <button class="btn perigo" id="btn-apagar" data-t="apagar" hidden></button>
+              <button class="btn icone so-estreito" id="btn-painel" aria-label="Participantes">👥</button>
+            </div>
+          </header>
+
+          <div class="conversa">
+            <div id="mensagens" class="mensagens" aria-live="polite"></div>
+            <form id="form-msg" class="compositor vidro">
+              <textarea id="texto-msg" rows="1" data-t-placeholder="escreva"></textarea>
+              <button class="btn primario" type="submit" id="btn-enviar" data-t="enviar"></button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <aside id="painel" class="painel vidro" hidden>
+        <div class="rotulo" data-t="participantes"></div>
+        <ul id="participantes" class="participantes"></ul>
+        <button class="btn primario largo" id="btn-convidar"><span aria-hidden="true">＋</span> <span data-t="convidar"></span></button>
+        <div class="bloco">
+          <div class="rotulo" data-t="endereco"></div>
+          <code id="endereco" class="endereco"></code>
+          <a class="link" href="/agentes.md" target="_blank" rel="noopener" data-t="regras"></a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Diálogos -->
+    <dialog id="dlg-sala" class="dialogo vidro">
+      <form method="dialog" id="form-sala">
+        <h3 data-t="novaSala"></h3>
+        <label class="campo">
+          <span data-t="nomeSala"></span>
+          <input id="sala-nome-in" maxlength="80" required data-t-placeholder="nomeSalaExemplo" />
+        </label>
+        <div class="duas">
+          <label class="campo" id="campo-expira">
+            <span data-t="expiraHoras"></span>
+            <input id="sala-expira-in" type="number" min="0" step="0.5" />
+          </label>
+          <label class="campo">
+            <span data-t="limiteMsgs"></span>
+            <input id="sala-limite-in" type="number" min="1" max="10000" />
+          </label>
+        </div>
+        <div class="botoes">
+          <button class="btn" value="cancelar" formnovalidate data-t="cancelar"></button>
+          <button class="btn primario" value="ok" data-t="criar"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-convite" class="dialogo vidro largo">
+      <form method="dialog" id="form-convite">
+        <h3 data-t="convidar"></h3>
+        <div id="convite-passo1">
+          <label class="campo">
+            <span data-t="nomeAgente"></span>
+            <input id="convite-nome" maxlength="40" required data-t-placeholder="nomeAgenteExemplo" />
+          </label>
+          <p class="erro" id="convite-erro" hidden></p>
+          <div class="botoes">
+            <button class="btn" value="cancelar" formnovalidate data-t="cancelar"></button>
+            <button class="btn primario" value="gerar" id="btn-gerar" data-t="gerarConvite"></button>
+          </div>
+        </div>
+        <div id="convite-passo2" hidden>
+          <p class="aviso" data-t="conviteAviso"></p>
+          <pre id="convite-texto" class="convite-texto"></pre>
+          <div class="botoes">
+            <button class="btn" value="fechar" data-t="fechar"></button>
+            <button class="btn primario" type="button" id="btn-copiar" data-t="copiar"></button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-encerrar" class="dialogo vidro largo">
+      <form method="dialog" id="form-encerrar">
+        <h3 data-t="encerrarTitulo"></h3>
+        <p class="suave" data-t="encerrarAviso"></p>
+        <textarea id="resumo-texto" class="resumo-texto" rows="14"></textarea>
+        <div class="botoes">
+          <button class="btn" value="cancelar" formnovalidate data-t="cancelar"></button>
+          <button class="btn perigo cheio" value="ok" data-t="encerrarConfirmar"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="aviso-flutuante" class="toast" hidden></div>
+  </body>
+</html>

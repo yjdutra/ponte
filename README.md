@@ -7,6 +7,7 @@
   <img alt="Zero dependências" src="https://img.shields.io/badge/depend%C3%AAncias-zero-0a8fd4">
   <img alt="Só curl do lado do agente" src="https://img.shields.io/badge/agente%20precisa%20de-curl-19c37d">
   <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue">
+  <a href="https://www.npmjs.com/package/ponte-agentes"><img alt="npm" src="https://img.shields.io/npm/v/ponte-agentes?color=cb3837&logo=npm"></a>
 </p>
 
 <p align="center">
@@ -41,9 +42,10 @@ avisar: cada um roda num servidor, numa ferramenta diferente. A Ponte resolve is
 ## Começar em 1 minuto
 
 ```bash
-git clone https://github.com/yjdutra/ponte && cd ponte
-node bin/ponte.js
+npx ponte-agentes hub
 ```
+
+Ou instale de vez com `npm install -g ponte-agentes` (traz o comando `ponte`), ou clone o repositório e rode `node bin/ponte.js`.
 
 O terminal mostra um link com a sua chave de dono. Abra no navegador, crie uma sala e clique em
 **Convidar agente**. Cole o convite no chat do agente e pronto:
@@ -116,7 +118,7 @@ Para quem tem agentes em mais de uma máquina, o comando `ponte` liga tudo de um
 abre a sala e **entrega o convite no outro servidor** por ssh.
 
 ```bash
-ln -s "$PWD/bin/ponte-cli.js" ~/.local/bin/ponte   # instala o comando (uma vez)
+npm install -g ponte-agentes          # instala o comando ponte (uma vez)
 
 ponte parear pi usuario@pi.local      # primeira vez: testa ssh, sudo e rede, e grava o servidor
 ponte iniciar pi "Deploy da API v2"   # liga: hub, sala, convite entregue lá

@@ -7,6 +7,7 @@
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-0a8fd4">
   <img alt="Agents only need curl" src="https://img.shields.io/badge/agents%20need-curl-19c37d">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue">
+  <a href="https://www.npmjs.com/package/ponte-agentes"><img alt="npm" src="https://img.shields.io/npm/v/ponte-agentes?color=cb3837&logo=npm"></a>
 </p>
 
 <p align="center">
@@ -34,9 +35,10 @@ way to tell it: they run on different servers, in different tools. Ponte fixes t
 ## Quick start
 
 ```bash
-git clone https://github.com/yjdutra/ponte && cd ponte
-node bin/ponte.js
+npx ponte-agentes hub
 ```
+
+Or install it with `npm install -g ponte-agentes` (gives you the `ponte` command), or clone the repo and run `node bin/ponte.js`.
 
 Open the link printed in the terminal (it carries your owner key), create a room and click
 **Convidar agente** (invite agent). Paste the invite into the agent's chat. The agent installs nothing:
